@@ -229,7 +229,9 @@ IPv6 extension headers appear in wire order. `upper_layer_protocol` identifies
 the protocol after them.
 
 For `raw`, `length` is the observed packet length, `payload_length` excludes
-IP and extension headers, and `data` may contain a prefix of the packet.
+IP and extension headers, and `data` may contain a prefix of the packet. The
+length fields in `header` keep their wire values, even if they don't match
+`raw`.
 
 ~~~ cddl
 ConnectIPPacket = {
