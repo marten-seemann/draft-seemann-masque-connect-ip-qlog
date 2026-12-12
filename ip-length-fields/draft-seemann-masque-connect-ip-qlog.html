@@ -12,25 +12,25 @@ representations for its capsules, including the DNS and PREF64 configuration
 extensions. It extends the HTTP event schema defined in the HTTP/3 qlog
 document. 
     " name="description">
-<meta content="xml2rfc 3.34.1" name="generator">
+<meta content="xml2rfc 3.35.0" name="generator">
 <meta content="masque" name="keyword">
 <meta content="connect-ip" name="keyword">
 <meta content="qlog" name="keyword">
 <meta content="draft-seemann-masque-connect-ip-qlog-latest" name="ietf.draft">
 <!-- Generator version information:
-  xml2rfc 3.34.1
-    Python 3.14.8
-    ConfigArgParse 1.8.0
+  xml2rfc 3.35.0
+    Python 3.14.10
+    ConfigArgParse 1.10.2
     google-i18n-address 3.1.1
     intervaltree 3.2.1
     Jinja2 3.1.6
-    lxml 6.1.1
+    lxml 6.2.1
     natsort 8.4.0
-    platformdirs 4.13.4
+    platformdirs 4.14.9
     pycountry 24.6.1
-    PyYAML 6.0.3
-    requests 2.33.1
-    wcwidth 0.9.2
+    PyYAML 6.0.4
+    requests 2.34.2
+    wcwidth 0.9.6
 -->
 <link href="draft-seemann-masque-connect-ip-qlog.xml" rel="alternate" type="application/rfc+xml">
 <link href="#copyright" rel="license">
@@ -1031,7 +1031,7 @@ svg {
   & :is([stroke="white"], [stroke^="#fff"]) {
     stroke: var(--background-color);
   }
-  & :is([fill="black"], [fill^="#000"], :not([fill])) {
+  & :is([fill="black"], [fill^="#000"], :not([fill], [fill] *)) {
     fill: var(--text-color);
   }
   & :is([fill="white"], [fill^="#fff"]) {
@@ -1046,11 +1046,11 @@ svg {
 <thead><tr>
 <td class="left">Internet-Draft</td>
 <td class="center">CONNECT-IP qlog</td>
-<td class="right">October 2026</td>
+<td class="right">December 2026</td>
 </tr></thead>
 <tfoot><tr>
 <td class="left">Seemann</td>
-<td class="center">Expires 23 April 2027</td>
+<td class="center">Expires 15 June 2027</td>
 <td class="right">[Page]</td>
 </tr></tfoot>
 </table>
@@ -1063,12 +1063,12 @@ svg {
 <dd class="internet-draft">draft-seemann-masque-connect-ip-qlog-latest</dd>
 <dt class="label-published">Published:</dt>
 <dd class="published">
-<time datetime="2026-10-20" class="published">20 October 2026</time>
+<time datetime="2026-12-12" class="published">12 December 2026</time>
     </dd>
 <dt class="label-intended-status">Intended Status:</dt>
 <dd class="intended-status">Standards Track</dd>
 <dt class="label-expires">Expires:</dt>
-<dd class="expires"><time datetime="2027-04-23">23 April 2027</time></dd>
+<dd class="expires"><time datetime="2027-06-15">15 June 2027</time></dd>
 <dt class="label-authors">Author:</dt>
 <dd class="authors">
 <div class="author">
@@ -1120,7 +1120,7 @@ document.<a href="#section-abstract-1" class="pilcrow">¶</a></p>
         time. It is inappropriate to use Internet-Drafts as reference
         material or to cite them other than as "work in progress."<a href="#section-boilerplate.1-3" class="pilcrow">¶</a></p>
 <p id="section-boilerplate.1-4">
-        This Internet-Draft will expire on 23 April 2027.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
+        This Internet-Draft will expire on 15 June 2027.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="copyright">
@@ -1233,7 +1233,15 @@ document.<a href="#section-abstract-1" class="pilcrow">¶</a></p>
             </ul>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.9">
-            <p id="section-toc.1-1.9.1"><a href="#section-9" class="auto internal xref">9</a>.  <a href="#name-normative-references" class="internal xref">Normative References</a></p>
+            <p id="section-toc.1-1.9.1"><a href="#section-9" class="auto internal xref">9</a>.  <a href="#name-references" class="internal xref">References</a></p>
+<ul class="compact toc ulBare ulEmpty">
+<li class="compact toc ulBare ulEmpty" id="section-toc.1-1.9.2.1">
+                <p id="section-toc.1-1.9.2.1.1"><a href="#section-9.1" class="auto internal xref">9.1</a>.  <a href="#name-normative-references" class="internal xref">Normative References</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.9.2.2">
+                <p id="section-toc.1-1.9.2.2.1"><a href="#section-9.2" class="auto internal xref">9.2</a>.  <a href="#name-informative-references" class="internal xref">Informative References</a></p>
+</li>
+            </ul>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.10">
             <p id="section-toc.1-1.10.1"><a href="#appendix-A" class="auto internal xref"></a><a href="#name-authors-address" class="internal xref">Author's Address</a></p>
@@ -1279,7 +1287,7 @@ appear in all capitals, as shown here.<a href="#section-2-1" class="pilcrow">¶<
 <p id="section-3-1">The schemas defined in <a href="#connect-ip-schema" class="auto internal xref">Section 4</a> and <a href="#dns-schema" class="auto internal xref">Section 5</a> extend the
 <code>http</code> namespace defined in <span>[<a href="#QLOG-HTTP" class="cite xref">QLOG-HTTP</a>]</span>. Implementations <span class="bcp14">SHOULD</span> include the
 URIs of the schemas they use, together with the HTTP event schema URI, in the
-trace's <code>event_schemas</code> field, as described in <span><a href="https://datatracker.ietf.org/doc/html/draft-ietf-quic-qlog-main-schema-14#section-8" class="relref">Section 8</a> of [<a href="#QLOG-MAIN" class="cite xref">QLOG-MAIN</a>]</span>.<a href="#section-3-1" class="pilcrow">¶</a></p>
+trace's <code>event_schemas</code> field, as described in <span><a href="https://datatracker.ietf.org/doc/html/draft-ietf-quic-qlog-main-schema-15#section-8" class="relref">Section 8</a> of [<a href="#QLOG-MAIN" class="cite xref">QLOG-MAIN</a>]</span>.<a href="#section-3-1" class="pilcrow">¶</a></p>
 <div id="draft-event-schema-identification">
 <section id="section-3.1">
         <h3 id="name-draft-event-schema-identifi">
@@ -1299,7 +1307,7 @@ two-digit draft number to each extension identifier. For draft 00, the URIs are
 <a href="#section-3.2" class="section-number selfRef">3.2. </a><a href="#name-capsule-encoding" class="section-name selfRef">Capsule Encoding</a>
         </h3>
 <p id="section-3.2-1">Capsule representations extend the <code>$HTTPCapsule</code> type socket defined in
-<span><a href="https://datatracker.ietf.org/doc/html/draft-ietf-quic-qlog-h3-events-13#section-7.1" class="relref">Section 7.1</a> of [<a href="#QLOG-HTTP" class="cite xref">QLOG-HTTP</a>]</span>.<a href="#section-3.2-1" class="pilcrow">¶</a></p>
+<span><a href="https://datatracker.ietf.org/doc/html/draft-ietf-quic-qlog-h3-events-14#section-7.1" class="relref">Section 7.1</a> of [<a href="#QLOG-HTTP" class="cite xref">QLOG-HTTP</a>]</span>.<a href="#section-3.2-1" class="pilcrow">¶</a></p>
 <p id="section-3.2-2">These representations are used in the <code>capsule</code> field of
 <code>http:capsule_created</code> and <code>http:capsule_parsed</code> events. The event's <code>stream_id</code>
 identifies the CONNECT-IP request stream, allowing multiple sessions and
@@ -1459,8 +1467,12 @@ is created and queued.<a href="#section-4.2-4" class="pilcrow">¶</a></p>
 <p id="section-4.2.1-1">Header fields retain their wire values; unavailable fields are omitted.
 IPv6 extension headers appear in wire order. <code>upper_layer_protocol</code> identifies
 the protocol after them.<a href="#section-4.2.1-1" class="pilcrow">¶</a></p>
-<p id="section-4.2.1-2">For <code>raw</code>, <code>length</code> is the observed packet length, <code>payload_length</code> excludes
-IP and extension headers, and <code>data</code> may contain a prefix of the packet.<a href="#section-4.2.1-2" class="pilcrow">¶</a></p>
+<p id="section-4.2.1-2">For <code>raw</code>, <code>length</code> is the observed packet length (see <a href="#icmp" class="auto internal xref">Section 4.2.2</a> for quoted
+packets), <code>payload_length</code> excludes IP and extension headers, and <code>data</code> may
+contain a prefix of the packet. The IPv4 Total Length and IPv6 Payload Length
+fields are not logged in <code>header</code>: in a valid packet, Total Length equals
+<code>raw.length</code>, and Payload Length, which also counts extension headers
+(<span><a href="https://rfc-editor.org/rfc/rfc8200#section-3" class="relref">Section 3</a> of [<a href="#RFC8200" class="cite xref">RFC8200</a>]</span>), equals <code>raw.length</code> minus 40.<a href="#section-4.2.1-2" class="pilcrow">¶</a></p>
 <div class="lang-cddl sourcecode" id="section-4.2.1-3">
 <pre>
 ConnectIPPacket = {
@@ -1479,7 +1491,6 @@ ConnectIPIPv4Header = {
     ? ihl: uint8
     ? dscp: uint8
     ? ecn: ECN
-    ? total_length: uint16
     ? identification: uint16
     ? flags: uint8
     ? fragment_offset: uint16
@@ -1499,7 +1510,6 @@ ConnectIPIPv6Header = {
     ? dscp: uint8
     ? ecn: ECN
     ? flow_label: uint32
-    ? payload_length: uint16
     ? next_header: uint8
     ? hop_limit: uint8
     ? source_address: IPAddress
@@ -1519,10 +1529,16 @@ ConnectIPIPv6ExtensionHeader = {
           <h4 id="name-icmp">
 <a href="#section-4.2.2" class="section-number selfRef">4.2.2. </a><a href="#name-icmp" class="section-name selfRef">ICMP</a>
           </h4>
-<p id="section-4.2.2-1"><code>quoted_packet</code> describes the packet quoted by an ICMP error. <code>mtu</code> is the
-advertised MTU for Packet Too Big or Fragmentation Needed. ICMP <code>raw</code> excludes
-the IP header; <code>payload_length</code> excludes the ICMP header.<a href="#section-4.2.2-1" class="pilcrow">¶</a></p>
-<div class="lang-cddl sourcecode" id="section-4.2.2-2">
+<p id="section-4.2.2-1"><code>quoted_packet</code> describes the packet quoted by an ICMP error. An ICMP error can
+quote only part of that packet (<span>[<a href="#RFC792" class="cite xref">RFC792</a>]</span>, <span><a href="https://rfc-editor.org/rfc/rfc4443#section-2.4" class="relref">Section 2.4</a> of [<a href="#RFC4443" class="cite xref">RFC4443</a>]</span>).
+Lengths in <code>quoted_packet.raw</code> and in other <code>RawInfo</code> fields within
+<code>quoted_packet</code> are the original lengths given by the quoted header fields, not
+the number of quoted bytes; lengths that cannot be determined from the quoted
+bytes are omitted. <code>quoted_packet.raw.data</code> contains at most the quoted bytes,
+without trailing padding (<span>[<a href="#RFC4884" class="cite xref">RFC4884</a>]</span>).<a href="#section-4.2.2-1" class="pilcrow">¶</a></p>
+<p id="section-4.2.2-2"><code>mtu</code> is the advertised MTU for Packet Too Big or Fragmentation Needed. ICMP
+<code>raw</code> excludes the IP header; <code>payload_length</code> excludes the ICMP header.<a href="#section-4.2.2-2" class="pilcrow">¶</a></p>
+<div class="lang-cddl sourcecode" id="section-4.2.2-3">
 <pre>
 ConnectIPICMP = {
     ? type: uint8
@@ -1532,7 +1548,7 @@ ConnectIPICMP = {
     ? quoted_packet: ConnectIPPacket
     ? raw: RawInfo
 }
-</pre><a href="#section-4.2.2-2" class="pilcrow">¶</a>
+</pre><a href="#section-4.2.2-3" class="pilcrow">¶</a>
 </div>
 </section>
 </div>
@@ -1670,7 +1686,7 @@ application data. Implementations should minimize capture and protect logs.<a hr
 <a href="#section-8" class="section-number selfRef">8. </a><a href="#name-iana-considerations" class="section-name selfRef">IANA Considerations</a>
       </h2>
 <p id="section-8-1">This document requests two entries in the "qlog event schema URIs" registry
-defined in <span><a href="https://datatracker.ietf.org/doc/html/draft-ietf-quic-qlog-main-schema-14#section-15" class="relref">Section 15</a> of [<a href="#QLOG-MAIN" class="cite xref">QLOG-MAIN</a>]</span>.<a href="#section-8-1" class="pilcrow">¶</a></p>
+defined in <span><a href="https://datatracker.ietf.org/doc/html/draft-ietf-quic-qlog-main-schema-15#section-15" class="relref">Section 15</a> of [<a href="#QLOG-MAIN" class="cite xref">QLOG-MAIN</a>]</span>.<a href="#section-8-1" class="pilcrow">¶</a></p>
 <div id="iana-connect-ip">
 <section id="section-8.1">
         <h3 id="name-connect-ip-schema-2">
@@ -1741,49 +1757,81 @@ defined in <span><a href="https://datatracker.ietf.org/doc/html/draft-ietf-quic-
 </div>
 </section>
 </div>
-<div id="sec-normative-references">
+<div id="sec-combined-references">
 <section id="section-9">
-      <h2 id="name-normative-references">
-<a href="#section-9" class="section-number selfRef">9. </a><a href="#name-normative-references" class="section-name selfRef">Normative References</a>
+      <h2 id="name-references">
+<a href="#section-9" class="section-number selfRef">9. </a><a href="#name-references" class="section-name selfRef">References</a>
       </h2>
+<div id="sec-normative-references">
+<section id="section-9.1">
+        <h3 id="name-normative-references">
+<a href="#section-9.1" class="section-number selfRef">9.1. </a><a href="#name-normative-references" class="section-name selfRef">Normative References</a>
+        </h3>
 <dl class="references">
 <dt id="CDDL">[CDDL]</dt>
-      <dd>
+        <dd>
 <span class="refAuthor">Birkholz, H.</span>, <span class="refAuthor">Vigano, C.</span>, and <span class="refAuthor">C. Bormann</span>, <span class="refTitle">"Concise Data Definition Language (CDDL): A Notational Convention to Express Concise Binary Object Representation (CBOR) and JSON Data Structures"</span>, <span class="seriesInfo">RFC 8610</span>, <span class="seriesInfo">DOI 10.17487/RFC8610</span>, <time datetime="2019-06" class="refDate">June 2019</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc8610">https://www.rfc-editor.org/rfc/rfc8610</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 <dt id="CONNECT-IP">[CONNECT-IP]</dt>
-      <dd>
+        <dd>
 <span class="refAuthor">Pauly, T., Ed.</span>, <span class="refAuthor">Schinazi, D.</span>, <span class="refAuthor">Chernyakhovsky, A.</span>, <span class="refAuthor">Kühlewind, M.</span>, and <span class="refAuthor">M. Westerlund</span>, <span class="refTitle">"Proxying IP in HTTP"</span>, <span class="seriesInfo">RFC 9484</span>, <span class="seriesInfo">DOI 10.17487/RFC9484</span>, <time datetime="2023-10" class="refDate">October 2023</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc9484">https://www.rfc-editor.org/rfc/rfc9484</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 <dt id="CONNECT-IP-DNS">[CONNECT-IP-DNS]</dt>
-      <dd>
+        <dd>
 <span class="refAuthor">Schinazi, D.</span> and <span class="refAuthor">Y. Rosomakho</span>, <span class="refTitle">"DNS and PREF64 Configuration for Proxying IP in HTTP"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-ietf-masque-connect-ip-dns-07</span>, <time datetime="2026-10-13" class="refDate">13 October 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-ietf-masque-connect-ip-dns-07">https://datatracker.ietf.org/doc/html/draft-ietf-masque-connect-ip-dns-07</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 <dt id="QLOG-HTTP">[QLOG-HTTP]</dt>
-      <dd>
-<span class="refAuthor">Marx, R.</span>, <span class="refAuthor">Niccolini, L.</span>, <span class="refAuthor">Seemann, M.</span>, and <span class="refAuthor">L. Pardue</span>, <span class="refTitle">"HTTP/3 qlog event definitions"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-ietf-quic-qlog-h3-events-13</span>, <time datetime="2026-07-06" class="refDate">6 July 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-ietf-quic-qlog-h3-events-13">https://datatracker.ietf.org/doc/html/draft-ietf-quic-qlog-h3-events-13</a>&gt;</span>. </dd>
+        <dd>
+<span class="refAuthor">Marx, R.</span>, <span class="refAuthor">Niccolini, L.</span>, <span class="refAuthor">Seemann, M.</span>, and <span class="refAuthor">L. Pardue</span>, <span class="refTitle">"HTTP/3 qlog event definitions"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-ietf-quic-qlog-h3-events-14</span>, <time datetime="2026-11-02" class="refDate">2 November 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-ietf-quic-qlog-h3-events-14">https://datatracker.ietf.org/doc/html/draft-ietf-quic-qlog-h3-events-14</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 <dt id="QLOG-MAIN">[QLOG-MAIN]</dt>
-      <dd>
-<span class="refAuthor">Marx, R.</span>, <span class="refAuthor">Niccolini, L.</span>, <span class="refAuthor">Seemann, M.</span>, and <span class="refAuthor">L. Pardue</span>, <span class="refTitle">"qlog: Structured Logging for Network Protocols"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-ietf-quic-qlog-main-schema-14</span>, <time datetime="2026-07-06" class="refDate">6 July 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-ietf-quic-qlog-main-schema-14">https://datatracker.ietf.org/doc/html/draft-ietf-quic-qlog-main-schema-14</a>&gt;</span>. </dd>
+        <dd>
+<span class="refAuthor">Marx, R.</span>, <span class="refAuthor">Niccolini, L.</span>, <span class="refAuthor">Seemann, M.</span>, and <span class="refAuthor">L. Pardue</span>, <span class="refTitle">"qlog: Structured Logging for Network Protocols"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-ietf-quic-qlog-main-schema-15</span>, <time datetime="2026-11-02" class="refDate">2 November 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-ietf-quic-qlog-main-schema-15">https://datatracker.ietf.org/doc/html/draft-ietf-quic-qlog-main-schema-15</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 <dt id="QLOG-QUIC">[QLOG-QUIC]</dt>
-      <dd>
-<span class="refAuthor">Marx, R.</span>, <span class="refAuthor">Niccolini, L.</span>, <span class="refAuthor">Seemann, M.</span>, and <span class="refAuthor">L. Pardue</span>, <span class="refTitle">"QUIC event definitions for qlog"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-ietf-quic-qlog-quic-events-13</span>, <time datetime="2026-07-06" class="refDate">6 July 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-ietf-quic-qlog-quic-events-13">https://datatracker.ietf.org/doc/html/draft-ietf-quic-qlog-quic-events-13</a>&gt;</span>. </dd>
+        <dd>
+<span class="refAuthor">Marx, R.</span>, <span class="refAuthor">Niccolini, L.</span>, <span class="refAuthor">Seemann, M.</span>, and <span class="refAuthor">L. Pardue</span>, <span class="refTitle">"QUIC event definitions for qlog"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-ietf-quic-qlog-quic-events-14</span>, <time datetime="2026-11-02" class="refDate">2 November 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-ietf-quic-qlog-quic-events-14">https://datatracker.ietf.org/doc/html/draft-ietf-quic-qlog-quic-events-14</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 <dt id="RFC2119">[RFC2119]</dt>
-      <dd>
+        <dd>
 <span class="refAuthor">Bradner, S.</span>, <span class="refTitle">"Key words for use in RFCs to Indicate Requirement Levels"</span>, <span class="seriesInfo">BCP 14</span>, <span class="seriesInfo">RFC 2119</span>, <span class="seriesInfo">DOI 10.17487/RFC2119</span>, <time datetime="1997-03" class="refDate">March 1997</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc2119">https://www.rfc-editor.org/rfc/rfc2119</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 <dt id="RFC5952">[RFC5952]</dt>
-      <dd>
+        <dd>
 <span class="refAuthor">Kawamura, S.</span> and <span class="refAuthor">M. Kawashima</span>, <span class="refTitle">"A Recommendation for IPv6 Address Text Representation"</span>, <span class="seriesInfo">RFC 5952</span>, <span class="seriesInfo">DOI 10.17487/RFC5952</span>, <time datetime="2010-08" class="refDate">August 2010</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc5952">https://www.rfc-editor.org/rfc/rfc5952</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 <dt id="RFC8174">[RFC8174]</dt>
-    <dd>
+        <dd>
 <span class="refAuthor">Leiba, B.</span>, <span class="refTitle">"Ambiguity of Uppercase vs Lowercase in RFC 2119 Key Words"</span>, <span class="seriesInfo">BCP 14</span>, <span class="seriesInfo">RFC 8174</span>, <span class="seriesInfo">DOI 10.17487/RFC8174</span>, <time datetime="2017-05" class="refDate">May 2017</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc8174">https://www.rfc-editor.org/rfc/rfc8174</a>&gt;</span>. </dd>
 <dd class="break"></dd>
+<dt id="RFC8200">[RFC8200]</dt>
+      <dd>
+<span class="refAuthor">Deering, S.</span> and <span class="refAuthor">R. Hinden</span>, <span class="refTitle">"Internet Protocol, Version 6 (IPv6) Specification"</span>, <span class="seriesInfo">STD 86</span>, <span class="seriesInfo">RFC 8200</span>, <span class="seriesInfo">DOI 10.17487/RFC8200</span>, <time datetime="2017-07" class="refDate">July 2017</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc8200">https://www.rfc-editor.org/rfc/rfc8200</a>&gt;</span>. </dd>
+<dd class="break"></dd>
 </dl>
+</section>
+</div>
+<div id="sec-informative-references">
+<section id="section-9.2">
+        <h3 id="name-informative-references">
+<a href="#section-9.2" class="section-number selfRef">9.2. </a><a href="#name-informative-references" class="section-name selfRef">Informative References</a>
+        </h3>
+<dl class="references">
+<dt id="RFC792">[RFC792]</dt>
+        <dd>
+<span class="refAuthor">Postel, J.</span>, <span class="refTitle">"Internet Control Message Protocol"</span>, <span class="seriesInfo">STD 5</span>, <span class="seriesInfo">RFC 792</span>, <span class="seriesInfo">DOI 10.17487/RFC792</span>, <time datetime="1981-09" class="refDate">September 1981</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc792">https://www.rfc-editor.org/rfc/rfc792</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="RFC4443">[RFC4443]</dt>
+        <dd>
+<span class="refAuthor">Conta, A.</span>, <span class="refAuthor">Deering, S.</span>, and <span class="refAuthor">M. Gupta, Ed.</span>, <span class="refTitle">"Internet Control Message Protocol (ICMPv6) for the Internet Protocol Version 6 (IPv6) Specification"</span>, <span class="seriesInfo">STD 89</span>, <span class="seriesInfo">RFC 4443</span>, <span class="seriesInfo">DOI 10.17487/RFC4443</span>, <time datetime="2006-03" class="refDate">March 2006</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc4443">https://www.rfc-editor.org/rfc/rfc4443</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="RFC4884">[RFC4884]</dt>
+      <dd>
+<span class="refAuthor">Bonica, R.</span>, <span class="refAuthor">Gan, D.</span>, <span class="refAuthor">Tappan, D.</span>, and <span class="refAuthor">C. Pignataro</span>, <span class="refTitle">"Extended ICMP to Support Multi-Part Messages"</span>, <span class="seriesInfo">RFC 4884</span>, <span class="seriesInfo">DOI 10.17487/RFC4884</span>, <time datetime="2007-04" class="refDate">April 2007</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc4884">https://www.rfc-editor.org/rfc/rfc4884</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+</dl>
+</section>
+</div>
 </section>
 </div>
 <div id="authors-addresses">
