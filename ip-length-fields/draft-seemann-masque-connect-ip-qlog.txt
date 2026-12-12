@@ -94,9 +94,7 @@ Table of Contents
    8.  IANA Considerations
      8.1.  CONNECT-IP Schema
      8.2.  DNS and PREF64 Capsule Schema
-   9.  References
-     9.1.  Normative References
-     9.2.  Informative References
+   9.  Normative References
    Author's Address
 
 1.  Introduction
@@ -273,13 +271,10 @@ Table of Contents
    omitted.  IPv6 extension headers appear in wire order.
    upper_layer_protocol identifies the protocol after them.
 
-   For raw, length is the observed packet length (see Section 4.2.2 for
-   quoted packets), payload_length excludes IP and extension headers,
-   and data may contain a prefix of the packet.  The IPv4 Total Length
-   and IPv6 Payload Length fields are not logged in header: in a valid
-   packet, Total Length equals raw.length, and Payload Length, which
-   also counts extension headers (Section 3 of [RFC8200]), equals
-   raw.length minus 40.
+   For raw, length is the packet length, payload_length excludes IP and
+   extension headers, and data may contain a prefix of the packet.  The
+   IPv4 Total Length and the IPv6 Payload Length are not logged, since
+   they can be derived from raw.length.
 
    ConnectIPPacket = {
        ? header: ConnectIPIPv4Header / ConnectIPIPv6Header
@@ -323,14 +318,10 @@ Table of Contents
 
 4.2.2.  ICMP
 
-   quoted_packet describes the packet quoted by an ICMP error.  An ICMP
-   error can quote only part of that packet ([RFC792], Section 2.4 of
-   [RFC4443]).  Lengths in quoted_packet.raw and in other RawInfo fields
-   within quoted_packet are the original lengths given by the quoted
-   header fields, not the number of quoted bytes; lengths that cannot be
-   determined from the quoted bytes are omitted. quoted_packet.raw.data
-   contains at most the quoted bytes, without trailing padding
-   ([RFC4884]).
+   quoted_packet describes the packet quoted by an ICMP error.  ICMP
+   errors often quote only the beginning of a packet.  Lengths in
+   quoted_packet are those of the original packet, as given by its
+   headers.
 
    mtu is the advertised MTU for Packet Too Big or Fragmentation Needed.
    ICMP raw excludes the IP header; payload_length excludes the ICMP
@@ -462,9 +453,7 @@ Table of Contents
 
    Reference:  Section 5 of this document.
 
-9.  References
-
-9.1.  Normative References
+9.  Normative References
 
    [CDDL]     Birkholz, H., Vigano, C., and C. Bormann, "Concise Data
               Definition Language (CDDL): A Notational Convention to
@@ -520,28 +509,6 @@ Table of Contents
    [RFC8174]  Leiba, B., "Ambiguity of Uppercase vs Lowercase in RFC
               2119 Key Words", BCP 14, RFC 8174, DOI 10.17487/RFC8174,
               May 2017, <https://www.rfc-editor.org/rfc/rfc8174>.
-
-   [RFC8200]  Deering, S. and R. Hinden, "Internet Protocol, Version 6
-              (IPv6) Specification", STD 86, RFC 8200,
-              DOI 10.17487/RFC8200, July 2017,
-              <https://www.rfc-editor.org/rfc/rfc8200>.
-
-9.2.  Informative References
-
-   [RFC792]   Postel, J., "Internet Control Message Protocol", STD 5,
-              RFC 792, DOI 10.17487/RFC792, September 1981,
-              <https://www.rfc-editor.org/rfc/rfc792>.
-
-   [RFC4443]  Conta, A., Deering, S., and M. Gupta, Ed., "Internet
-              Control Message Protocol (ICMPv6) for the Internet
-              Protocol Version 6 (IPv6) Specification", STD 89,
-              RFC 4443, DOI 10.17487/RFC4443, March 2006,
-              <https://www.rfc-editor.org/rfc/rfc4443>.
-
-   [RFC4884]  Bonica, R., Gan, D., Tappan, D., and C. Pignataro,
-              "Extended ICMP to Support Multi-Part Messages", RFC 4884,
-              DOI 10.17487/RFC4884, April 2007,
-              <https://www.rfc-editor.org/rfc/rfc4884>.
 
 Author's Address
 
