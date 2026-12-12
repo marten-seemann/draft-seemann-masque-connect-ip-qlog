@@ -228,10 +228,10 @@ Header fields retain their wire values; unavailable fields are omitted.
 IPv6 extension headers appear in wire order. `upper_layer_protocol` identifies
 the protocol after them.
 
-For `raw`, `length` is the packet length, `payload_length` excludes IP and
-extension headers, and `data` may contain a prefix of the packet. The IPv4 Total
-Length and the IPv6 Payload Length are not logged, since they can be derived
-from `raw.length`.
+For `raw`, `length` is the observed packet length, `payload_length` excludes
+IP and extension headers, and `data` may contain a prefix of the packet. The
+length fields in `header` keep their wire values, even if they don't match
+`raw`.
 
 ~~~ cddl
 ConnectIPPacket = {
@@ -249,6 +249,7 @@ ConnectIPIPv4Header = {
     ? ihl: uint8
     ? dscp: uint8
     ? ecn: ECN
+    ? total_length: uint16
     ? identification: uint16
     ? flags: uint8
     ? fragment_offset: uint16
@@ -267,6 +268,7 @@ ConnectIPIPv6Header = {
     ? dscp: uint8
     ? ecn: ECN
     ? flow_label: uint32
+    ? payload_length: uint16
     ? next_header: uint8
     ? hop_limit: uint8
     ? source_address: IPAddress
@@ -281,12 +283,9 @@ ConnectIPIPv6ExtensionHeader = {
 
 ### ICMP {#icmp}
 
-`quoted_packet` describes the packet quoted by an ICMP error. ICMP errors often
-quote only the beginning of a packet. Lengths in `quoted_packet` are those of
-the original packet, as given by its headers.
-
-`mtu` is the advertised MTU for Packet Too Big or Fragmentation Needed. ICMP
-`raw` excludes the IP header; `payload_length` excludes the ICMP header.
+`quoted_packet` describes the packet quoted by an ICMP error. `mtu` is the
+advertised MTU for Packet Too Big or Fragmentation Needed. ICMP `raw` excludes
+the IP header; `payload_length` excludes the ICMP header.
 
 ~~~ cddl
 ConnectIPICMP = {
