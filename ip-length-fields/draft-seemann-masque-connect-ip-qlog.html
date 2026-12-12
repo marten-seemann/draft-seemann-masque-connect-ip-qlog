@@ -1459,10 +1459,10 @@ is created and queued.<a href="#section-4.2-4" class="pilcrow">¶</a></p>
 <p id="section-4.2.1-1">Header fields retain their wire values; unavailable fields are omitted.
 IPv6 extension headers appear in wire order. <code>upper_layer_protocol</code> identifies
 the protocol after them.<a href="#section-4.2.1-1" class="pilcrow">¶</a></p>
-<p id="section-4.2.1-2">For <code>raw</code>, <code>length</code> is the packet length, <code>payload_length</code> excludes IP and
-extension headers, and <code>data</code> may contain a prefix of the packet. The IPv4 Total
-Length and the IPv6 Payload Length are not logged, since they can be derived
-from <code>raw.length</code>.<a href="#section-4.2.1-2" class="pilcrow">¶</a></p>
+<p id="section-4.2.1-2">For <code>raw</code>, <code>length</code> is the observed packet length, <code>payload_length</code> excludes
+IP and extension headers, and <code>data</code> may contain a prefix of the packet. The
+length fields in <code>header</code> keep their wire values, even if they don't match
+<code>raw</code>.<a href="#section-4.2.1-2" class="pilcrow">¶</a></p>
 <div class="lang-cddl sourcecode" id="section-4.2.1-3">
 <pre>
 ConnectIPPacket = {
@@ -1481,6 +1481,7 @@ ConnectIPIPv4Header = {
     ? ihl: uint8
     ? dscp: uint8
     ? ecn: ECN
+    ? total_length: uint16
     ? identification: uint16
     ? flags: uint8
     ? fragment_offset: uint16
@@ -1500,6 +1501,7 @@ ConnectIPIPv6Header = {
     ? dscp: uint8
     ? ecn: ECN
     ? flow_label: uint32
+    ? payload_length: uint16
     ? next_header: uint8
     ? hop_limit: uint8
     ? source_address: IPAddress
@@ -1519,12 +1521,10 @@ ConnectIPIPv6ExtensionHeader = {
           <h4 id="name-icmp">
 <a href="#section-4.2.2" class="section-number selfRef">4.2.2. </a><a href="#name-icmp" class="section-name selfRef">ICMP</a>
           </h4>
-<p id="section-4.2.2-1"><code>quoted_packet</code> describes the packet quoted by an ICMP error. ICMP errors often
-quote only the beginning of a packet. Lengths in <code>quoted_packet</code> are those of
-the original packet, as given by its headers.<a href="#section-4.2.2-1" class="pilcrow">¶</a></p>
-<p id="section-4.2.2-2"><code>mtu</code> is the advertised MTU for Packet Too Big or Fragmentation Needed. ICMP
-<code>raw</code> excludes the IP header; <code>payload_length</code> excludes the ICMP header.<a href="#section-4.2.2-2" class="pilcrow">¶</a></p>
-<div class="lang-cddl sourcecode" id="section-4.2.2-3">
+<p id="section-4.2.2-1"><code>quoted_packet</code> describes the packet quoted by an ICMP error. <code>mtu</code> is the
+advertised MTU for Packet Too Big or Fragmentation Needed. ICMP <code>raw</code> excludes
+the IP header; <code>payload_length</code> excludes the ICMP header.<a href="#section-4.2.2-1" class="pilcrow">¶</a></p>
+<div class="lang-cddl sourcecode" id="section-4.2.2-2">
 <pre>
 ConnectIPICMP = {
     ? type: uint8
@@ -1534,7 +1534,7 @@ ConnectIPICMP = {
     ? quoted_packet: ConnectIPPacket
     ? raw: RawInfo
 }
-</pre><a href="#section-4.2.2-3" class="pilcrow">¶</a>
+</pre><a href="#section-4.2.2-2" class="pilcrow">¶</a>
 </div>
 </section>
 </div>

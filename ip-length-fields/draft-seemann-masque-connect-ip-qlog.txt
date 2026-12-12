@@ -271,10 +271,10 @@ Table of Contents
    omitted.  IPv6 extension headers appear in wire order.
    upper_layer_protocol identifies the protocol after them.
 
-   For raw, length is the packet length, payload_length excludes IP and
-   extension headers, and data may contain a prefix of the packet.  The
-   IPv4 Total Length and the IPv6 Payload Length are not logged, since
-   they can be derived from raw.length.
+   For raw, length is the observed packet length, payload_length
+   excludes IP and extension headers, and data may contain a prefix of
+   the packet.  The length fields in header keep their wire values, even
+   if they don't match raw.
 
    ConnectIPPacket = {
        ? header: ConnectIPIPv4Header / ConnectIPIPv6Header
@@ -289,6 +289,7 @@ Table of Contents
        ? ihl: uint8
        ? dscp: uint8
        ? ecn: ECN
+       ? total_length: uint16
        ? identification: uint16
        ? flags: uint8
        ? fragment_offset: uint16
@@ -305,6 +306,7 @@ Table of Contents
        ? dscp: uint8
        ? ecn: ECN
        ? flow_label: uint32
+       ? payload_length: uint16
        ? next_header: uint8
        ? hop_limit: uint8
        ? source_address: IPAddress
@@ -318,14 +320,9 @@ Table of Contents
 
 4.2.2.  ICMP
 
-   quoted_packet describes the packet quoted by an ICMP error.  ICMP
-   errors often quote only the beginning of a packet.  Lengths in
-   quoted_packet are those of the original packet, as given by its
-   headers.
-
-   mtu is the advertised MTU for Packet Too Big or Fragmentation Needed.
-   ICMP raw excludes the IP header; payload_length excludes the ICMP
-   header.
+   quoted_packet describes the packet quoted by an ICMP error. mtu is
+   the advertised MTU for Packet Too Big or Fragmentation Needed.  ICMP
+   raw excludes the IP header; payload_length excludes the ICMP header.
 
    ConnectIPICMP = {
        ? type: uint8
