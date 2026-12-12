@@ -36,12 +36,8 @@ normative:
   CONNECT-IP-DNS: I-D.ietf-masque-connect-ip-dns
   CDDL: RFC8610
   RFC5952:
-  RFC8200:
 
 informative:
-  RFC792:
-  RFC4443:
-  RFC4884:
 
 ...
 
@@ -232,12 +228,10 @@ Header fields retain their wire values; unavailable fields are omitted.
 IPv6 extension headers appear in wire order. `upper_layer_protocol` identifies
 the protocol after them.
 
-For `raw`, `length` is the observed packet length (see {{icmp}} for quoted
-packets), `payload_length` excludes IP and extension headers, and `data` may
-contain a prefix of the packet. The IPv4 Total Length and IPv6 Payload Length
-fields are not logged in `header`: in a valid packet, Total Length equals
-`raw.length`, and Payload Length, which also counts extension headers
-({{Section 3 of RFC8200}}), equals `raw.length` minus 40.
+For `raw`, `length` is the packet length, `payload_length` excludes IP and
+extension headers, and `data` may contain a prefix of the packet. The IPv4 Total
+Length and the IPv6 Payload Length are not logged, since they can be derived
+from `raw.length`.
 
 ~~~ cddl
 ConnectIPPacket = {
@@ -287,13 +281,9 @@ ConnectIPIPv6ExtensionHeader = {
 
 ### ICMP {#icmp}
 
-`quoted_packet` describes the packet quoted by an ICMP error. An ICMP error can
-quote only part of that packet ({{RFC792}}, {{Section 2.4 of RFC4443}}).
-Lengths in `quoted_packet.raw` and in other `RawInfo` fields within
-`quoted_packet` are the original lengths given by the quoted header fields, not
-the number of quoted bytes; lengths that cannot be determined from the quoted
-bytes are omitted. `quoted_packet.raw.data` contains at most the quoted bytes,
-without trailing padding ({{RFC4884}}).
+`quoted_packet` describes the packet quoted by an ICMP error. ICMP errors often
+quote only the beginning of a packet. Lengths in `quoted_packet` are those of
+the original packet, as given by its headers.
 
 `mtu` is the advertised MTU for Packet Too Big or Fragmentation Needed. ICMP
 `raw` excludes the IP header; `payload_length` excludes the ICMP header.
