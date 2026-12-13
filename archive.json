@@ -1,6 +1,6 @@
 {
   "magic": "E!vIA5L86J2I",
-  "timestamp": "2026-12-10T12:28:24.947210+00:00",
+  "timestamp": "2026-12-13T11:08:47.718530+00:00",
   "repo": "marten-seemann/draft-seemann-masque-connect-ip-qlog",
   "labels": [
     {
@@ -55,5 +55,34 @@
     }
   ],
   "issues": [],
-  "pulls": []
+  "pulls": [
+    {
+      "number": 1,
+      "id": "PR_kwDOVJVyzc8AAAABWRLIhA",
+      "title": "say that the IP header length fields keep their wire values",
+      "url": "https://github.com/marten-seemann/draft-seemann-masque-connect-ip-qlog/pull/1",
+      "state": "MERGED",
+      "author": "marten-seemann",
+      "authorAssociation": "OWNER",
+      "assignees": [],
+      "labels": [],
+      "body": "Follow-up to quicwg/qlog#669, which says that length fields SHOULD be logged in RawInfo instead of separate fields. We keep `total_length` and `payload_length` anyway: `raw` holds the actual lengths, and a mismatch with the header is worth logging.",
+      "createdAt": "2026-12-12T07:35:34Z",
+      "updatedAt": "2026-12-12T12:06:06Z",
+      "baseRepository": "marten-seemann/draft-seemann-masque-connect-ip-qlog",
+      "baseRefName": "main",
+      "baseRefOid": "422ff752d13f3b49a24d1e7efeaadd34fd6265fd",
+      "headRepository": "marten-seemann/draft-seemann-masque-connect-ip-qlog",
+      "headRefName": "ip-length-fields",
+      "headRefOid": "9ac3b0da266877e938bd932d4f9624a7c6ad4e20",
+      "closedAt": "2026-12-12T12:06:06Z",
+      "mergedAt": "2026-12-12T12:06:06Z",
+      "mergedBy": "marten-seemann",
+      "mergeCommit": {
+        "oid": "c55976cafaf0b140c6034fb880078c411487685f"
+      },
+      "comments": [],
+      "reviews": []
+    }
+  ]
 }
